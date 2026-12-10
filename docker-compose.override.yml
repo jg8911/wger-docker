@@ -1,0 +1,21 @@
+services:
+  nginx:
+    ports: !override
+      - "8095:80"
+  web:
+    env_file:
+      - ./config/wger-local.env
+  celery_worker:
+    env_file:
+      - ./config/wger-local.env
+  celery_beat:
+    env_file:
+      - ./config/wger-local.env
+  powersync:
+    env_file:
+      - ./config/wger-local.env
+  db:
+    env_file:
+      - ./config/wger-local.env
+    environment:
+      TZ: America/New_York
